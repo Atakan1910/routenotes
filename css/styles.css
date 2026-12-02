@@ -1,0 +1,267 @@
+/* ==========================================================================
+   RouteNotes // Grand Touring Roadbook & Motorsport Telemetry Design System
+   Merkezi Tasarım Token'ları, Yüzey Katmanları ve Erişilebilirlik Kuralları
+   ========================================================================== */
+
+:root {
+    color-scheme: dark;
+
+    /* Yüzey & Zemin Katmanları (Sıcak Karbon Asfalt) */
+    --rn-canvas: #07090D;
+    --rn-surface: #0E1219;
+    --rn-elevated: #151B24;
+    --rn-surface-hover: #1C2430;
+
+    /* Kenarlık Hiyerarşisi (1px saç teli) */
+    --rn-border-subtle: rgba(255, 255, 255, 0.08);
+    --rn-border-strong: rgba(255, 255, 255, 0.16);
+    --rn-border-accent: rgba(245, 165, 36, 0.48);
+
+    /* Metin Hiyerarşisi (WCAG AA+ Kontrast) */
+    --rn-text-primary: #F5F7FA;
+    --rn-text-secondary: #B4BDCB;
+    --rn-text-muted: #7F8A9C;
+
+    /* Marka & Taktik Vurgular */
+    --rn-amber: #F5A524;
+    --rn-amber-bright: #FBBF49;
+    --rn-signal: #F05A28;
+    --rn-signal-bright: #FF7445;
+
+    /* Anlamsal Durum Renkleri */
+    --rn-success: #22C55E;
+    --rn-info: #38BDF8;
+    --rn-warning: #F5A524;
+    --rn-danger: #EF4444;
+
+    /* Tipografi */
+    --rn-font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --rn-font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --rn-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* Geçiş Eğrisi */
+    --rn-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+    scroll-behavior: smooth;
+    background-color: var(--rn-canvas);
+}
+
+body {
+    background-color: var(--rn-canvas);
+    color: var(--rn-text-primary);
+    font-family: var(--rn-font-sans);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .font-display {
+    font-family: var(--rn-font-display);
+}
+
+.tabular-nums {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Erişilebilir Klavye Odağı (focus-visible) */
+:focus-visible {
+    outline: 2px solid var(--rn-amber);
+    outline-offset: 2px;
+}
+
+/* Özel Kaydırma Çubuğu */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--rn-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #232B38;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--rn-amber);
+}
+
+/* Yatay Kaydırma Çubuğunu Gizle */
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+/* İnce Topografik Asfalt Izgarası */
+.asphalt-grid {
+    background-size: 40px 40px;
+    background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+}
+
+/* Yüzey Yardımcıları */
+.rn-card-surface {
+    background-color: var(--rn-surface);
+    border: 1px solid var(--rn-border-subtle);
+}
+
+.rn-elevated-surface {
+    background-color: var(--rn-elevated);
+    border: 1px solid var(--rn-border-subtle);
+}
+
+/* Yol Orta Çizgisi (Kronolojik Timeline) */
+.road-line-bg {
+    background-image: linear-gradient(to bottom, rgba(245, 165, 36, 0.42) 50%, transparent 50%);
+    background-size: 2px 20px;
+    background-repeat: repeat-y;
+    background-position: 0 0;
+}
+
+/* Gece Sürüşü Harita Filtresi */
+.dark-map-iframe {
+    filter: invert(92%) hue-rotate(185deg) brightness(88%) contrast(96%) saturate(85%);
+    transition: filter 0.35s var(--rn-ease);
+}
+
+.dark-map-iframe:hover {
+    filter: invert(90%) hue-rotate(185deg) brightness(95%) contrast(98%) saturate(95%);
+}
+
+/* Editoryal Rota Kartı Etkileşimi */
+.route-card {
+    background-color: var(--rn-surface);
+    border: 1px solid var(--rn-border-subtle);
+    transition: transform 0.28s var(--rn-ease), border-color 0.25s ease, box-shadow 0.28s var(--rn-ease);
+}
+
+.route-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--rn-border-accent);
+    box-shadow: 0 20px 38px -16px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(245, 165, 36, 0.14);
+}
+
+/* Kapsam (Scope) Sekmeleri */
+.scope-tab {
+    background-color: transparent;
+    color: var(--rn-text-secondary);
+    border: 1px solid transparent;
+    transition: all 0.2s var(--rn-ease);
+}
+
+.scope-tab:hover {
+    color: var(--rn-text-primary);
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.scope-tab.active {
+    background-color: var(--rn-amber);
+    color: #07090D;
+    font-weight: 700;
+    border-color: transparent;
+    box-shadow: 0 8px 20px -8px rgba(245, 165, 36, 0.6);
+}
+
+/* Bölge / Kategori Filtre Hapları */
+.filter-btn {
+    background-color: var(--rn-elevated);
+    color: var(--rn-text-secondary);
+    border: 1px solid var(--rn-border-subtle);
+    transition: all 0.2s var(--rn-ease);
+}
+
+.filter-btn:hover {
+    color: var(--rn-text-primary);
+    border-color: var(--rn-border-accent);
+}
+
+.filter-btn.active {
+    background-color: rgba(245, 165, 36, 0.14);
+    color: var(--rn-amber-bright);
+    border-color: var(--rn-amber);
+    font-weight: 600;
+}
+
+/* Çok Satırlı Metin Kırpma */
+.line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Timeline Aktif Nokta Nabzı */
+@keyframes pulse-amber {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(245, 165, 36, 0.55);
+    }
+    50% {
+        box-shadow: 0 0 0 8px rgba(245, 165, 36, 0);
+    }
+}
+
+.timeline-dot-active {
+    animation: pulse-amber 2.2s infinite;
+}
+
+/* Modal Açılış Animasyonu */
+@keyframes rnFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.985);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.animate-fadeIn {
+    animation: rnFadeIn 0.24s var(--rn-ease) both;
+}
+
+/* Yükleme / İskelet Parıltısı */
+@keyframes rnShimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+.rn-skeleton {
+    background: linear-gradient(90deg, #111620 25%, #1A2230 50%, #111620 75%);
+    background-size: 200% 100%;
+    animation: rnShimmer 1.5s infinite linear;
+}
+
+/* Sürükle-Bırak Aktif Durumu */
+.dropzone-active {
+    border-color: var(--rn-amber) !important;
+    background-color: rgba(245, 165, 36, 0.08) !important;
+}
+
+/* Hareket Hassasiyeti (prefers-reduced-motion) */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
